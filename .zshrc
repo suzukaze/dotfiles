@@ -119,16 +119,16 @@ function pcd() {
 
 #export BREW=~/brew
 #export PATH=$BREW/bin:$PATH
-export MRUBY=/Users/hiroejun/repo/src/github.com/suzukaze/mruby
+export MRUBY=~/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH:
-export GOROOT=/Users/hiroejun/repo/src/go.googlesource.com/go
+export GOROOT=~/repo/src/go.googlesource.com/go
 export PATH=$PATH:$GOROOT/bin
 export GOPATH=$HOME/repo
 export PATH=$PATH:$GOPATH/bin
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init -)"
 
-export MRUBY_HOME=/Users/hiroejun/repo/src/github.com/suzukaze/mruby
+export MRUBY_HOME=~/repo/src/github.com/suzukaze/mruby
 
 export PATH="/usr/bin/xiki":$PATH
 ### Added by the Heroku Toolbelt
@@ -143,7 +143,7 @@ export COFFEE_SCRIPT=~/.npm/coffee-script/1.7.1/package
 export PATH=$COFFEE_SCRIPT/bin:$PATH
 export PGDATA=/usr/local/var/postgres
 
-export STREEM_HOME=/Users/hiroejun/repo/src/github.com/suzukaze/streem
+export STREEM_HOME=~/repo/src/github.com/suzukaze/streem
 export PATH=$STREEM_HOME/bin:$PATH
 
 # JAVA_HOME バージョン切替 1.6, 1.7, 1.8
@@ -155,7 +155,7 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
 export PATH=$HOME/bin:$PATH
 
 # Android
-export ADB_PECO_HOME=/Users/hiroejun/repo/src/github.com/tomorrowkey/adb-peco/
+export ADB_PECO_HOME=~/repo/src/github.com/tomorrowkey/adb-peco/
 export PATH=$ADB_PECO_HOME/bin:$PATH
 alias restart-adb='adb kill-server; adb start-server'
 alias uninstallapp='adbp shell pm list package | sed -e s/package:// | peco | xargs adbp uninstall'
@@ -163,34 +163,34 @@ alias installapp='find ./ -name *.apk | peco | xargs adb install -r'
 
 # cocos2d ダウンロード
 # Add environment variable COCOS_CONSOLE_ROOT for cocos2d-x
-export COCOS_CONSOLE_ROOT=/Users/hiroejun/work/cocos2d-x-3.3/tools/cocos2d-console/bin
+export COCOS_CONSOLE_ROOT=~/work/cocos2d-x-3.3/tools/cocos2d-console/bin
 export PATH=$COCOS_CONSOLE_ROOT:$PATH
 # Add environment variable COCOS_X_ROOT for cocos2d-x
-export COCOS_X_ROOT=/Users/hiroejun/work/cocos2d-x-3.3
+export COCOS_X_ROOT=~/work/cocos2d-x-3.3
 export PATH=$COCOS_X_ROOT:$PATH
 
 # cocos2d git
 # Add environment variable COCOS_CONSOLE_ROOT for cocos2d-x
-#export COCOS_CONSOLE_ROOT=/Users/hiroejun/repo/src/github.com/suzukaze/cocos2d-x/tools/cocos2d-console/bin
+#export COCOS_CONSOLE_ROOT=~/repo/src/github.com/suzukaze/cocos2d-x/tools/cocos2d-console/bin
 #export PATH=$COCOS_CONSOLE_ROOT:$PATH
 # Add environment variable COCOS_TEMPLATES_ROOT for cocos2d-x
-#export COCOS_TEMPLATES_ROOT=/Users/hiroejun/repo/src/github.com/suzukaze/cocos2d-x/templates
+#export COCOS_TEMPLATES_ROOT=~/repo/src/github.com/suzukaze/cocos2d-x/templates
 #export PATH=$COCOS_TEMPLATES_ROOT:$PATH
 
 # Add environment variable COCOS_TEMPLATES_ROOT for cocos2d-x
-export COCOS_TEMPLATES_ROOT=/Users/hiroejun/work/cocos2d-x-3.3/templates
+export COCOS_TEMPLATES_ROOT=~/work/cocos2d-x-3.3/templates
 export PATH=$COCOS_TEMPLATES_ROOT:$PATH
 
 # Add environment variable NDK_ROOT for cocos2d-x
-export NDK_ROOT=/Users/hiroejun/work/android/android-ndk-r9d
+export NDK_ROOT=~/work/android/android-ndk-r9d
 export PATH=$NDK_ROOT:$PATH
 
 # Add environment variable ANDROID_SDK_ROOT for cocos2d-x
-export ANDROID_SDK_ROOT=/Users/hiroejun/work/android/sdk
+export ANDROID_SDK_ROOT=~/work/android/sdk
 export PATH=$ANDROID_SDK_ROOT:$PATH
 export PATH=$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH
 
-export ANT_ROOT=/Users/hiroejun/work/ant/apache-ant-1.9.4/bin
+export ANT_ROOT=~/work/ant/apache-ant-1.9.4/bin
 export PATH=$ANT_ROOT:$PATH
 
 #todo

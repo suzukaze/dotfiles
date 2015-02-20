@@ -45,8 +45,6 @@ homebrew:
 brew: homebrew
 	@bash $(DOTFILES_DIR)/etc/init/osx/Brewfile
 
-cask: homebrew
-	@bash $(DOTFILES_DIR)/etc/init/osx/Caskfile
 endif
 
 install: update deploy init
