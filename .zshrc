@@ -117,8 +117,8 @@ function pcd() {
 }
 
 
-export BREW=~/brew
-export PATH=$BREW/bin:$PATH
+#export BREW=~/brew
+#export PATH=$BREW/bin:$PATH
 export MRUBY=/Users/hiroejun/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH:
 export GOROOT=/Users/hiroejun/repo/src/go.googlesource.com/go
