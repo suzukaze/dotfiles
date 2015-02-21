@@ -31,11 +31,13 @@ fi
 
 declare -a BREW_PACKAGES=(
   "autoconf"
-  "docker"
   "boot2docker"
+  "docker"
   "git"
   "go"
   "hiredis"
+  "libgd"
+  "lzlib"
   "openssl"
   "pcre"
   "readline"
