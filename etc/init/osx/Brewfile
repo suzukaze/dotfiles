@@ -35,8 +35,11 @@ declare -a BREW_PACKAGES=(
   "boot2docker"
   "git"
   "go"
+  "hiredis"
   "openssl"
+  "pcre"
   "readline"
+  "redis"
   "tig"
   "wget"
 )
