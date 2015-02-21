@@ -31,6 +31,8 @@ fi
 
 declare -a BREW_PACKAGES=(
   "autoconf"
+  "docker"
+  "boot2docker"
   "git"
   "go"
   "openssl"
