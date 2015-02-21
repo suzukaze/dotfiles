@@ -190,4 +190,5 @@ autocmd FileType json colorscheme Tomorrow-Night
 autocmd FileType git colorscheme Tomorrow-Night
 autocmd FileType makefile  colorscheme Tomorrow-Night
 autocmd FileType sh colorscheme Tomorrow-Night
+autocmd FileType dockerfile colorscheme Tomorrow-Night
 
