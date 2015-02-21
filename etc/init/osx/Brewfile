@@ -38,6 +38,7 @@ declare -a BREW_PACKAGES=(
   "openssl"
   "readline"
   "tig"
+  "wget"
 )
 
 for package in "${BREW_PACKAGES[@]}"
