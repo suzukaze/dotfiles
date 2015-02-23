@@ -32,11 +32,13 @@ fi
 declare -a BREW_PACKAGES=(
   "autoconf"
   "boot2docker"
+  "cmake"
   "docker"
   "git"
   "go"
   "hiredis"
   "libgd"
+  "libuv"
   "lzlib"
   "openssl"
   "pcre"
@@ -44,6 +46,7 @@ declare -a BREW_PACKAGES=(
   "redis"
   "tig"
   "wget"
+  "wslay"
 )
 
 for package in "${BREW_PACKAGES[@]}"
