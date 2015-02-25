@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+
+# It is end time maker.
+# It add end time and break time to start time.
+#
+
+WORK_TIME = 8     # 8 hours
+BREAK_TIME = 60   # 60 miniutes
+
+if ARGV.size != 1
+  puts <<"EOS" 
+usage: ruby aker [start time]
+   ex: ruby_work_time_maker 10:00
+EOS
+exit
+end
+
+start_time_str = ARGV[0]
+start_times = start_time_str.split(":")
+start_time_hour = start_times[0].to_i
+start_time_minute = start_times[1].to_i
+
+start_time = start_time_hour * 60 + start_time_minute
+end_time = start_time + WORK_TIME * 60 + BREAK_TIME
+
+end_time_hour = end_time / 60
+end_time_minute = end_time - end_time_hour * 60
+
+end_time_hour_str = "#{end_time_hour}:#{end_time_minute}"
+end_time_hour_str = sprintf("%02d:%02d", end_time_hour, end_time_minute)
+
+puts end_time_hour_str
+
