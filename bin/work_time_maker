@@ -29,5 +29,7 @@ end_time_minute = end_time - end_time_hour * 60
 end_time_hour_str = "#{end_time_hour}:#{end_time_minute}"
 end_time_hour_str = sprintf("%02d:%02d", end_time_hour, end_time_minute)
 
-puts end_time_hour_str
+result = "#{start_time_str}〜#{end_time_hour_str}"
+puts result
+IO.popen('pbcopy', 'w') {|f| f << result} # クリップボードにコピーします
 
