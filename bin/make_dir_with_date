@@ -1,0 +1,34 @@
+#!/usr/bin/env ruby
+
+require 'date'
+require 'fileutils'
+
+def format_date(date)
+  str = "#{date.strftime("%Y_%m%d")}"
+end
+
+if ARGV.size < 1
+  puts <<"EOS" 
+usage: make_dir_with_date [prefix_dir] [diff day(option)]
+ex   : make_dir_with_date image
+  $ ls
+  image_2015_0227
+
+EOS
+exit
+end
+
+prefixdir = ARGV[0]
+base_date = Date.today
+
+# 第1引数から今日の日付をたす
+if ARGV.length >= 2
+  base_date += ARGV[0].to_i
+end
+
+date = format_date(base_date)
+dir = "#{prefixdir}_#{date}"
+FileUtils.mkdir_p(dir) unless FileTest.exist?(dir)
+puts dir
+IO.popen('pbcopy', 'w') {|f| f << dir} # クリップボードにコピーします
+
