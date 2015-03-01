@@ -46,6 +46,7 @@ declare -a BREW_PACKAGES=(
   "readline"
   "redis"
   "tig"
+  "qt4"
   "wget"
   "wslay"
 )
