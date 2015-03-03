@@ -45,6 +45,7 @@ declare -a BREW_PACKAGES=(
   "postgresql"
   "readline"
   "redis"
+  "ruby-build"
   "tig"
   "qt4"
   "wget"
