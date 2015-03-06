@@ -3,7 +3,6 @@ set notitle
 set ruler
 set number         " 行番号を表示する
 set cursorline     " カーソル行の背景色を変える
-set cursorcolumn   " カーソル位置のカラムの背景色を変える
 set laststatus=2   " ステータス行を常に表示
 set cmdheight=2    " メッセージ表示欄を2行確保
 set showmatch      " 対応する括弧を強調表示
@@ -115,81 +114,86 @@ set completeopt=menuone "<C-x><C-o>のあとにプレビューウィンドウを
 
 " NeoBundle がインストールされていない時、
 " もしくは、プラグインの初期化に失敗した時の処理
-function! s:WithoutBundles()
-  colorscheme desert
+"function! s:WithoutBundles()
+"  colorscheme desert
   " その他の処理
-endfunction
+"endfunction
 
 " NeoBundle よるプラグインのロードと各プラグインの初期化
-function! s:LoadBundles()
+"function! s:LoadBundles()
   " 読み込むプラグインの指定
-  NeoBundle 'Shougo/neobundle.vim'
-  NeoBundle 'Shougo/unite.vim'
-  NeoBundle 'tpope/vim-surround'
+"  NeoBundle 'Shougo/neobundle.vim'
+"  NeoBundle 'Shougo/unite.vim'
+"  NeoBundle 'tpope/vim-surround'
   " ...
   " 読み込んだプラグインの設定
   " ...
-endfunction
+"endfunction
 
 " NeoBundle がインストールされているなら LoadBundles() を呼び出す
 " そうでないなら WithoutBundles() を呼び出す
-function! s:InitNeoBundle()
-  if isdirectory(expand("~/.vim/bundle/neobundle.vim/"))
-    filetype plugin indent off
-    if has('vim_starting')
-      set runtimepath+=~/.vim/bundle/neobundle.vim/
-    endif
-    try
-      "call neobundle#rc(expand('~/.vim/bundle/'))
-      call neobundle#begin(expand('~/.vim/bundle/'))
-	  NeoBundleFetch 'Shougo/neobundle.vim'
-      call neobundle#end()
-      call s:LoadBundles()
-    catch
-      call s:WithoutBundles()
-    endtry 
-  else
-    call s:WithoutBundles()
-  endif
+"function! s:InitNeoBundle()
+"  if isdirectory(expand("~/.vim/bundle/neobundle.vim/"))
+"    filetype plugin indent off
+"    if has('vim_starting')
+"      set runtimepath+=~/.vim/bundle/neobundle.vim/
+"    endif
+"    try
+"      call neobundle#begin(expand('~/.vim/bundle/'))
+"	  NeoBundleFetch 'Shougo/neobundle.vim'
+"      call neobundle#end()
+"      call s:LoadBundles()
+"    catch
+"      call s:WithoutBundles()
+"    endtry 
+"  else
+"    call s:WithoutBundles()
+"  endif
+"
+"  filetype indent plugin on
+"  syntax on
+"endfunction
 
-  filetype indent plugin on
-  syntax on
-endfunction
-
-call s:InitNeoBundle()
+"call s:InitNeoBundle()
 
 
-"if has('vim_starting')
-"    set runtimepath+=~/.vim/bundle/neobundle.vim
-"    call neobundle#begin(expand('~/.vim/bundle/'))
-"    NeoBundleFetch 'Shougo/neobundle.vim'
-"    call neobundle#end()
-"endif
+if has('vim_starting')
+    set runtimepath+=~/.vim/bundle/neobundle.vim
+    call neobundle#begin(expand('~/.vim/bundle/'))
+    NeoBundleFetch 'Shougo/neobundle.vim'
+    call neobundle#end()
+endif
 "insert here your Neobundle plugins"
-"NeoBundle 'scrooloose/nerdtree'
-"nnoremap <silent><C-e> :NERDTreeToggle<CR>
+NeoBundle 'scrooloose/nerdtree'
+nnoremap <silent><C-e> :NERDTreeToggle<CR>
 
-"NeoBundle 'w0ng/vim-hybrid'
-"NeoBundle 'chriskempson/vim-tomorrow-theme'
-"nnoremap <silent><C-w> :syntax on<CR>
-set background=dark
-autocmd FileType h colorscheme Tomorrow-Night
-autocmd FileType c colorscheme Tomorrow-Night
-autocmd FileType cpp colorscheme Tomorrow-Night
-autocmd FileType mm colorscheme Tomorrow-Night
-autocmd FileType go colorscheme Tomorrow-Night
-autocmd FileType ruby colorscheme Tomorrow-Night
-autocmd FileType java colorscheme Tomorrow-Night
-autocmd FileType vim colorscheme Tomorrow-Night
-autocmd FileType zsh colorscheme Tomorrow-Night
-autocmd FileType text colorscheme Tomorrow-Night
-autocmd FileType markdown colorscheme Tomorrow-Night
-autocmd FileType html colorscheme Tomorrow-Night
-autocmd FileType css colorscheme Tomorrow-Night
-autocmd FileType json colorscheme Tomorrow-Night
-autocmd FileType git colorscheme Tomorrow-Night
-autocmd FileType makefile  colorscheme Tomorrow-Night
-autocmd FileType sh colorscheme Tomorrow-Night
-autocmd FileType dockerfile colorscheme Tomorrow-Night
-autocmd FileType gitignore colorscheme Tomorrow-Night
+NeoBundle 'w0ng/vim-hybrid'
+NeoBundle 'chriskempson/vim-tomorrow-theme'
+nnoremap <silent><C-w> :syntax on<CR>
+""set background=dark
+""colorscheme Tomorrow-Night
+
+let g:hybrid_use_iTerm_colors = 1
+colorscheme hybrid
+syntax on
+
+""autocmd FileType h colorscheme Tomorrow-Night
+""autocmd FileType c colorscheme Tomorrow-Night
+""autocmd FileType cpp colorscheme Tomorrow-Night
+""autocmd FileType mm colorscheme Tomorrow-Night
+""autocmd FileType go colorscheme Tomorrow-Night
+""autocmd FileType ruby colorscheme Tomorrow-Night
+""autocmd FileType java colorscheme Tomorrow-Night
+""autocmd FileType vim colorscheme Tomorrow-Night
+""autocmd FileType zsh colorscheme Tomorrow-Night
+""autocmd FileType text colorscheme Tomorrow-Night
+""autocmd FileType markdown colorscheme Tomorrow-Night
+""autocmd FileType html colorscheme Tomorrow-Night
+""autocmd FileType css colorscheme Tomorrow-Night
+""autocmd FileType json colorscheme Tomorrow-Night
+""autocmd FileType git colorscheme Tomorrow-Night
+""autocmd FileType makefile  colorscheme Tomorrow-Night
+""autocmd FileType sh colorscheme Tomorrow-Night
+""autocmd FileType dockerfile colorscheme Tomorrow-Night
+""autocmd FileType gitignore colorscheme Tomorrow-Night
 
