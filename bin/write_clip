@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+
+# 
+# クリップボードに書き込みます
+#
+
+if ARGV.length == 0
+  puts "write_clip [to_clip_command]"
+end
+
+to_clip_command = ARGV.join(" ")
+
+puts to_clip_command
+  
+IO.popen('pbcopy', 'w') {|f| f << to_clip_command} # クリップボードにコピーします
+
