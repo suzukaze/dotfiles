@@ -137,7 +137,8 @@ export PATH="/usr/local/heroku/bin:$PATH"
 export PATH="/Applications/MacVim.app/Contents/MacOS":$PATH
 # MacVimのctagsではなく/usr/local/bin/ctagsを優先する
 # ctags -R -f .tags   # .ctagsを作成するコマンド
-export PATH="/usr/local/bin:$PATH"
+# ctags --langmap=RUBY:.rb --exclude="*.js"  --exclude=".git*" -R .
+alias ctags="`brew --prefix`/bin/ctags"
 
 export COFFEE_SCRIPT=~/.npm/coffee-script/1.7.1/package
 export PATH=$COFFEE_SCRIPT/bin:$PATH
@@ -147,7 +148,7 @@ export STREEM_HOME=~/repo/src/github.com/suzukaze/streem
 export PATH=$STREEM_HOME/bin:$PATH
 
 # JAVA_HOME バージョン切替 1.6, 1.7, 1.8
-export JAVA_HOME=`/System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java_home -v "1.6"`
+export JAVA_HOME=`/System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java_home -v "1.7"`
 export PATH=${JAVA_HOME}/bin:${PATH}
 
 export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
@@ -160,6 +161,9 @@ export PATH=$ADB_PECO_HOME/bin:$PATH
 alias restart-adb='adb kill-server; adb start-server'
 alias uninstallapp='adbp shell pm list package | sed -e s/package:// | peco | xargs adbp uninstall'
 alias installapp='find ./ -name *.apk | peco | xargs adb install -r'
+
+# Androidのメソッド数を数える
+alias dex-method-counts=~/repo/src/github.com/mihaip/dex-method-counts/dex-method-counts
 
 # cocos2d ダウンロード
 # Add environment variable COCOS_CONSOLE_ROOT for cocos2d-x
@@ -195,3 +199,4 @@ export PATH=$ANT_ROOT:$PATH
 
 #todo
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
+
