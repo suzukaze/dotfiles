@@ -42,6 +42,7 @@ declare -a BREW_PACKAGES=(
   "lzlib"
   "openssl"
   "pcre"
+  "peco"
   "postgresql"
   "readline"
   "redis"
