@@ -1,0 +1,38 @@
+#! /usr/bin/env ruby
+
+require 'rubygems'
+require 'thor'
+
+class RgbConverter < Thor
+  desc "hex r g b", "convert to hex"
+  def hex(r, g, b)
+    hex_r = r.to_i.to_s(16)
+    hex_g = g.to_i.to_s(16)
+    hex_b = b.to_i.to_s(16)
+    hex_argb = "#ff#{hex_r}#{hex_g}#{hex_b}"
+    IO.popen('pbcopy', 'w') {|f| f << hex_argb} # クリップボードにコピーします
+    puts hex_argb
+  end
+
+  desc "hex_rgb rgb [delimiter]", "convert to hex"
+  def hex_rgb(rgb, delimiter='.')
+    split_rgb = rgb.split(delimiter)
+    
+    red = green = blue = 0
+    split_rgb.each do |val|
+      case val[0]
+      when 'R', 'r'
+        red = val[1..-1].to_i
+      when 'G', 'g'
+        green = val[1..-1].to_i
+      when 'B', 'b'
+        blue = val[1..-1].to_i
+      end
+    end
+
+    hex(red.to_s, green.to_s, blue.to_s)
+  end
+end
+
+RgbConverter.start
+
