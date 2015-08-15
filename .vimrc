@@ -104,6 +104,8 @@ exe "set rtp+=".globpath($GOPATH, "src/github.com/nsf/gocode/vim")
 let g:sonictemplate_vim_template_dir='/Users/hiroejun/.vim/bundle/sonictemplate-vim/template/go'
 set completeopt=menuone "<C-x><C-o>のあとにプレビューウィンドウを表示しない
 
+set runtimepath^=~/.vim/bundle/ctrlp.vim
+
 "末尾スペース
 "set list
 "set listchars=tab:>-,trail:-,extends:>,precedes:<,nbsp:%
