@@ -1,0 +1,28 @@
+#!/usr/bin/env ruby
+
+#
+# httpを含む行を削除
+#
+
+contents = ""
+
+if ARGV.length == 1
+  filename = ARGV[0]
+  File.open(filename) do |file|
+    file.each_line do |line|
+      next if line =~ /http/
+      contents << line
+    end
+  end
+else
+  IO.popen('pbpaste', 'r') do |f|
+    f.each_line do |line|
+      next if line =~ /http/
+      contents << line
+    end
+  end
+end
+
+puts contents
+IO.popen('pbcopy', 'w') {|f| f << contents} # クリップボードにコピーします
+
