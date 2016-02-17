@@ -121,6 +121,10 @@ propen() {
     git config --get remote.origin.url | sed -e "s/^.*[:\/]\(.*\/.*\).git$/https:\/\/github.com\/\1\//" | sed -e "s/$/pull\/${current_branch_name}/" | xargs open
 }
 
+alias s='cd ..'
+alias g='git'
+alias t='tig'
+
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH:
 export GOROOT=~/repo/src/go.googlesource.com/go
