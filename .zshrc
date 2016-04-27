@@ -124,6 +124,7 @@ propen() {
 alias s='cd ..'
 alias g='git'
 alias t='tig'
+alias gl='git lga'
 
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH:
