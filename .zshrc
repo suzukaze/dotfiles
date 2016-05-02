@@ -128,7 +128,7 @@ alias gl='git lga'
 
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH:
-export GOROOT=~/repo/src/go.googlesource.com/go
+export GOROOT=~/repo/src/github.com/golang/go
 export PATH=$PATH:$GOROOT/bin
 export GOPATH=$HOME/repo
 export PATH=$PATH:$GOPATH/bin
