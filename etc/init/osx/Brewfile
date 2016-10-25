@@ -31,9 +31,7 @@ fi
 
 declare -a BREW_PACKAGES=(
   "autoconf"
-  "boot2docker"
   "cmake"
-  "docker"
   "fish"
   "gibo"
   "git"
