@@ -67,6 +67,10 @@ autocmd FileType makefile set noexpandtab  "ソフトタブを無効にする
 autocmd FileType makefile set tabstop=4
 autocmd FileType makefile set shiftwidth=4
 autocmd FileType makefile set softtabstop=4
+autocmd FileType py set noexpandtab  "ソフトタブを無効にする
+autocmd FileType py set tabstop=4
+autocmd FileType py set shiftwidth=4
+autocmd FileType py set softtabstop=4
 
 filetype plugin indent on     " required!
 filetype indent on
