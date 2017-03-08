@@ -42,6 +42,7 @@ declare -a BREW_PACKAGES=(
   "libuv"
   "lzlib"
   "node"
+  "nvm"
   "mycli"
   "mysql"
   "openssl"
