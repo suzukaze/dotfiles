@@ -165,23 +165,23 @@ set runtimepath^=~/.vim/bundle/ctrlp.vim
 
 if has('vim_starting')
     set runtimepath+=~/.vim/bundle/neobundle.vim
-    call neobundle#begin(expand('~/.vim/bundle/'))
-    NeoBundleFetch 'Shougo/neobundle.vim'
-    call neobundle#end()
+"    call neobundle#begin(expand('~/.vim/bundle/'))
+"    NeoBundleFetch 'Shougo/neobundle.vim'
+"    call neobundle#end()
 endif
 "insert here your Neobundle plugins"
-NeoBundle 'scrooloose/nerdtree'
+"NeoBundle 'scrooloose/nerdtree'
 nnoremap <silent><C-e> :NERDTreeToggle<CR>
 
-NeoBundle 'w0ng/vim-hybrid'
-NeoBundle 'chriskempson/vim-tomorrow-theme'
+"NeoBundle 'w0ng/vim-hybrid'
+"NeoBundle 'chriskempson/vim-tomorrow-theme'
 nnoremap <silent><C-w> :syntax on<CR>
 ""set background=dark
 ""colorscheme Tomorrow-Night
 
-let g:hybrid_use_iTerm_colors = 1
-colorscheme hybrid
-syntax on
+"let g:hybrid_use_iTerm_colors = 1
+"colorscheme hybrid
+"syntax on
 
 ""autocmd FileType h colorscheme Tomorrow-Night
 ""autocmd FileType c colorscheme Tomorrow-Night
@@ -202,4 +202,6 @@ syntax on
 ""autocmd FileType sh colorscheme Tomorrow-Night
 ""autocmd FileType dockerfile colorscheme Tomorrow-Night
 ""autocmd FileType gitignore colorscheme Tomorrow-Night
+
+hi Normal		guifg=black			guibg=white			gui=none
 
