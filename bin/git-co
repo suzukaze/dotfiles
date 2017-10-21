@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+
+branch = `git br | peco`
+branch.chop!
+system("git checkout #{branch}")
+
