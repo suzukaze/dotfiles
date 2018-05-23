@@ -212,6 +212,7 @@ export PATH=$ANT_ROOT:$PATH
 #todo
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
+export PATH=$HOME/.nodebrew/current/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
 . "$(brew --prefix nvm)/nvm.sh"
 
