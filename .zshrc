@@ -125,6 +125,7 @@ alias s='cd ..'
 alias t='tig'
 alias gl='git lga'
 alias g='cd $(ghq root)/$(ghq list | peco)'
+alias gh='hub browse $(ghq list | peco | cut -d "/" -f 2,3)'
 
 export PATH="$HOME/mysql-build/bin:$PATH"
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
