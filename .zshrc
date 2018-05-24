@@ -122,9 +122,9 @@ propen() {
 }
 
 alias s='cd ..'
-alias g='git'
 alias t='tig'
 alias gl='git lga'
+alias g='cd $(ghq root)/$(ghq list | peco)'
 
 export PATH="$HOME/mysql-build/bin:$PATH"
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
