@@ -161,7 +161,7 @@ export STREEM_HOME=~/repo/src/github.com/suzukaze/streem
 export PATH=$STREEM_HOME/bin:$PATH
 
 # JAVA_HOME バージョン切替 1.6, 1.7, 1.8
-export JAVA_HOME=`/System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java_home -v "1.7"`
+export JAVA_HOME=`/System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java_home -v "1.8"`
 export PATH=${JAVA_HOME}/bin:${PATH}
 
 export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
