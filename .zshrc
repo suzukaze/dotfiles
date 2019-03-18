@@ -210,10 +210,12 @@ export PATH=$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH
 export ANT_ROOT=~/work/ant/apache-ant-1.9.4/bin
 export PATH=$ANT_ROOT:$PATH
 
+export APPENGINE_SDK_HOME=/usr/local/opt/app-engine-java/libexec
+
 #todo
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
 export PATH=$HOME/.nodebrew/current/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
-. "$(brew --prefix nvm)/nvm.sh"
+ . "$(brew --prefix nvm)/nvm.sh"
 
