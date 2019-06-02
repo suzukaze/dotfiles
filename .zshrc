@@ -219,3 +219,7 @@ export PATH=$HOME/.nodebrew/current/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
  . "$(brew --prefix nvm)/nvm.sh"
 
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
