@@ -217,8 +217,6 @@ export APPENGINE_SDK_HOME=/usr/local/opt/app-engine-java/libexec
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
 export PATH=$HOME/.nodebrew/current/bin:$PATH
-export NVM_DIR="$HOME/.nvm"
- . "$(brew --prefix nvm)/nvm.sh"
 
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
