@@ -1,0 +1,50 @@
+#!/usr/bin/env ruby
+
+# 月から規定日数後の営業日を求めます。
+# デフォルトは10営業日です
+# gem install httpclient
+
+require 'httpclient'
+require "json"
+require "date"
+
+SUNDAY = 0
+SATURDAY = 6
+MAX_DEFAULT_COUNT = 10
+WEEK_DAY_STR = %w(日 月 火 水 木 金 土)
+URL = 'https://holidays-jp.github.io/api/v1/date.json'
+
+if ARGV.length == 1
+  max_count = ARGV[0].to_i
+else
+  max_count = MAX_DEFAULT_COUNT
+end
+
+client = HTTPClient.new
+response = client.get(URL)
+
+holidays = JSON.parse(response.body)
+
+today = Date.today
+month = today.mon
+
+count = 0
+(1..31).each do |day|
+  date = Date.new(today.year, today.mon, day)
+  week_day = date.wday
+  date_str = date.strftime('%Y-%m-%d')
+
+  if week_day == SUNDAY || week_day == SATURDAY || holidays[date_str] != nil
+    next
+  else
+    count = count + 1
+  end
+
+  if count >= max_count
+    business_day = Date.new(today.year, today.mon, day)
+    business_day_str = business_day.strftime('%Y-%m-%d')
+    week_day_str = WEEK_DAY_STR[business_day.wday]
+    puts "#{today.year}年#{today.mon}月の#{max_count}営業日は#{business_day_str} (#{week_day_str})"
+    break
+  end
+end
