@@ -1,0 +1,30 @@
+[user]
+	name = Jun Hiroe
+	email = Jun.Hiroe@gmail.com
+	username = suzukaze
+[color]
+       status = auto
+       diff = auto
+       branche = auto
+[alias]
+       lga = log --graph --pretty=oneline --abbrev-commit --decorate --all
+       co = checkout
+       ci = commit
+       st = status
+       br = branch
+[core]
+	excludesfile = /Users/hiroejun/.gitignore_global
+	editor = vim
+	autocrlf = false
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path = 
+[mergetool "sourcetree"]
+	cmd = /Applications/SourceTree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[ghq]
+	root = ~/repo/src
+[filter "lfs"]
+	smudge = git-lfs smudge %f
+	required = true
+	clean = git-lfs clean %f
