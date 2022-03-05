@@ -169,49 +169,8 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
 
 export PATH=$HOME/bin:$PATH
 
-# Android
-export ADB_PECO_HOME=~/repo/src/github.com/tomorrowkey/adb-peco/
-export PATH=$ADB_PECO_HOME/bin:$PATH
-alias restart-adb='adb kill-server; adb start-server'
-alias uninstallapp='adbp shell pm list package | sed -e s/package:// | peco | xargs adbp uninstall'
-alias installapp='find ./ -name *.apk | peco | xargs adb install -r'
-
 # Androidのメソッド数を数える
 alias dex-method-counts=~/repo/src/github.com/mihaip/dex-method-counts/dex-method-counts
-
-# cocos2d ダウンロード
-# Add environment variable COCOS_CONSOLE_ROOT for cocos2d-x
-export COCOS_CONSOLE_ROOT=~/work/cocos2d-x-3.3/tools/cocos2d-console/bin
-export PATH=$COCOS_CONSOLE_ROOT:$PATH
-# Add environment variable COCOS_X_ROOT for cocos2d-x
-export COCOS_X_ROOT=~/work/cocos2d-x-3.3
-export PATH=$COCOS_X_ROOT:$PATH
-
-# cocos2d git
-# Add environment variable COCOS_CONSOLE_ROOT for cocos2d-x
-#export COCOS_CONSOLE_ROOT=~/repo/src/github.com/suzukaze/cocos2d-x/tools/cocos2d-console/bin
-#export PATH=$COCOS_CONSOLE_ROOT:$PATH
-# Add environment variable COCOS_TEMPLATES_ROOT for cocos2d-x
-#export COCOS_TEMPLATES_ROOT=~/repo/src/github.com/suzukaze/cocos2d-x/templates
-#export PATH=$COCOS_TEMPLATES_ROOT:$PATH
-
-# Add environment variable COCOS_TEMPLATES_ROOT for cocos2d-x
-export COCOS_TEMPLATES_ROOT=~/work/cocos2d-x-3.3/templates
-export PATH=$COCOS_TEMPLATES_ROOT:$PATH
-
-# Add environment variable NDK_ROOT for cocos2d-x
-export NDK_ROOT=~/work/android/android-ndk-r9d
-export PATH=$NDK_ROOT:$PATH
-
-# Add environment variable ANDROID_SDK_ROOT for cocos2d-x
-export ANDROID_SDK_ROOT=~/work/android/sdk
-export PATH=$ANDROID_SDK_ROOT:$PATH
-export PATH=$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH
-
-export ANT_ROOT=~/work/ant/apache-ant-1.9.4/bin
-export PATH=$ANT_ROOT:$PATH
-
-export APPENGINE_SDK_HOME=/usr/local/opt/app-engine-java/libexec
 
 #todo
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
