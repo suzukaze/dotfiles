@@ -146,13 +146,10 @@ export PATH="/usr/local/heroku/bin:$PATH"
 
 export PATH="/Applications/MacVim.app/Contents/MacOS":$PATH
 # MacVimのctagsではなく/usr/local/bin/ctagsを優先する
-# brew
-export PATH=/usr/local/bin:$PATH
-#export BREW=~/brew
-#export PATH=$BREW/bin:$PATH
-# ctags -R -f .tags   # .ctagsを作成するコマンド
-# ctags --langmap=RUBY:.rb --exclude="*.js"  --exclude=".git*" -R .
-#alias ctags="`brew --prefix`/bin/ctags"
+# brew(Intel)
+#export PATH=/usr/local/bin:$PATH
+# brew(M1)
+export PATH=/opt/homebrew/bin:$PATH
 
 export COFFEE_SCRIPT=~/.npm/coffee-script/1.7.1/package
 export PATH=$COFFEE_SCRIPT/bin:$PATH
