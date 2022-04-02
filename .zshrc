@@ -175,8 +175,11 @@ export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
 #export PATH=$HOME/.nodebrew/current/bin:$PATH
 
-export PATH="/usr/local/opt/openssl/bin:$PATH"
-export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+#export PATH="$HOME/libs/openssl-1.0.2u/bin:$PATH"
+export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
+#export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
+#export PATH="/usr/local/opt/openssl/bin:$PATH"
+#export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
 
 # AnyEnv
 #if [ -d $HOME/.anyenv ] ; then
