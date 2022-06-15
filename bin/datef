@@ -3,6 +3,7 @@
 require 'date'
 
 date = Date.today.strftime("%Y/%m/%d")
-puts "#(date) 作業"
-IO.popen('pbcopy', 'w') {|f| f << date} # クリップボードにコピーします
+message = "#{date} 作業\n10:00-\n"
+puts message
+IO.popen('pbcopy', 'w') {|f| f << message} # クリップボードにコピーします
 
