@@ -163,6 +163,7 @@ export PATH=$STREEM_HOME/bin:$PATH
 
 # JAVA_HOME バージョン切替 1.6, 1.7, 1.8
 #export JAVA_HOME=`/System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java_home -v "1.8"`
+#
 #export PATH=${JAVA_HOME}/bin:${PATH}
 
 export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8
@@ -175,7 +176,7 @@ alias dex-method-counts=~/repo/src/github.com/mihaip/dex-method-counts/dex-metho
 #todo
 export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
-export PATH=$HOME/.nodebrew/current/bin:$PATH
+#export PATH=$HOME/.nodebrew/current/bin:$PATH
 
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
@@ -184,10 +185,11 @@ eval "$(pyenv init -)"
 export PATH="/usr/local/opt/openssl/bin:$PATH"
 export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
 
-if [ -d $HOME/.anyenv ] ; then
-    export PATH="$HOME/.anyenv/bin:$PATH"
-    eval "$(anyenv init -)"
-fi
+# AnyEnv
+#if [ -d $HOME/.anyenv ] ; then
+#    export PATH="$HOME/.anyenv/bin:$PATH"
+#    eval "$(anyenv init -)"
+#fi
 
 export PATH="/usr/local/opt/bison/bin:$PATH"
 export PATH="/usr/local/opt/libxml2/bin:$PATH"
@@ -203,4 +205,10 @@ export PKG_CONFIG_PATH="/usr/local/opt/openssl@1.1/lib/pkgconfig:$PKG_CONFIG_PAT
 export PKG_CONFIG_PATH="/usr/local/opt/icu4c/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 export PATH="$PATH":"$HOME/.pub-cache/bin"
+
+# node
+#export PATH="$HOME/.nodenv/bin:$PATH"
+#eval "$(nodenv init -)"
+
+export AWS_DEFAULT_PROFILE=globeride_dev
 
