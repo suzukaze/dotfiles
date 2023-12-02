@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+
+if ARGV.length != 2
+  puts "引数をyyyy/mm yyyy/mmにしてください"
+end
+
+start_year_month = ARGV[0]
+end_year_month = ARGV[1]
+
+starts = start_year_month.split('/')
+ends = end_year_month.split('/')
+
+start_month = starts[0].to_i * 12 + starts[1].to_i
+end_month = ends[0].to_i * 12 + ends[1].to_i + 1
+
+period_month = end_month - start_month
+year = period_month / 12
+month = period_month % 12
+
+if year == 0
+  str = "#{month}ヶ月"
+elsif month == 0
+  str = "#{year}年"
+else
+  str = "#{year}年#{month}ヶ月"
+end
+
+puts "#{str} 月: #{period_month}"
+
