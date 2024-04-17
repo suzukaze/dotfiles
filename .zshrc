@@ -214,3 +214,4 @@ export AWS_DEFAULT_PROFILE=globeride_dev
 
 export PATH=/usr/local/share/dotnet/dotnet:$PATH
 
+export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
