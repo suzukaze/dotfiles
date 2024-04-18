@@ -214,3 +214,8 @@ export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
 
 alias la='ls -al'
 
+# zsh-autosuggestions.zsh
+#git clone https://github.com/zsh-users/zsh-autosuggestions ~/dotfiles/local/zsh-autosuggestions
+# ctrl-fで候補を選択する
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477" #候補の色
+source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
