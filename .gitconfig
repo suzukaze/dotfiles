@@ -12,6 +12,7 @@
     ci = commit
     st = status
     br = branch
+    cp = cherry-pick
 [core]
     excludesfile = /Users/hiroejun/.gitignore_global
     editor = vim
