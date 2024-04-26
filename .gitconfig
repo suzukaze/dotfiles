@@ -5,7 +5,7 @@
 [color]
     status = auto
     diff = auto
-    branche = auto
+    branch = auto
 [alias]
     lga = log --graph --pretty=oneline --abbrev-commit --decorate --all
     co = checkout
