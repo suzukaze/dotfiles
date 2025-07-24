@@ -227,3 +227,6 @@ source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # MacDown 3000（「macdown ファイル名」で開く）
 alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdown"'
+
+# ruby gem
+export PATH="$HOME/.gem/ruby/*/bin:$PATH"
