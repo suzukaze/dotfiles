@@ -179,8 +179,9 @@ export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
 #export PATH="$HOME/libs/openssl-1.0.2u/bin:$PATH"
 if [[ "$(uname -m)" == "arm64" ]]; then
-    export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
+    #export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
     #export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
+    export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
 else
     export PATH="/usr/local/opt/openssl/bin:$PATH"
     export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
@@ -229,4 +230,4 @@ source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
 alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdown"'
 
 # ruby gem
-export PATH="$HOME/.gem/ruby/*/bin:$PATH"
+#export PATH="$HOME/.gem/ruby/*/bin:$PATH"
