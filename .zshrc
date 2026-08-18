@@ -232,3 +232,4 @@ alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdow
 # ruby gem
 #export PATH="$HOME/.gem/ruby/*/bin:$PATH"
 export PATH=$PATH:/Volumes/SSD_Data/Library/Android/sdk/platform-tools
+export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
