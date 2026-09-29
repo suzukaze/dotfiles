@@ -219,3 +219,6 @@ alias la='ls -al'
 # ctrl-fで候補を選択する
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477" #候補の色
 source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# MacDown 3000（「macdown ファイル名」で開く）
+alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdown"'
