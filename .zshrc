@@ -2,6 +2,17 @@
 # 環境変数
 export LANG=ja_JP.UTF-8
 
+# Homebrew（Apple Silicon と Intel はここで一度だけ判別する）
+# 以降の Homebrew のパスは $HOMEBREW_PREFIX を使って書く
+if [[ "$(uname -m)" == "arm64" ]]; then
+    export HOMEBREW_PREFIX=/opt/homebrew
+else
+    export HOMEBREW_PREFIX=/usr/local
+fi
+if [[ -x $HOMEBREW_PREFIX/bin/brew ]]; then
+    eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
+fi
+
 # rmでゴミ箱へ
 #alias rm='rmtrash'
 
@@ -130,9 +141,7 @@ alias g='cd $(ghq root)/$(ghq list | peco)'
 
 export PATH="$HOME/mysql-build/bin:$PATH"
 export MRUBY=~/repo/src/github.com/suzukaze/mruby
-export PATH=$MRUBY/bin:$PATH:
-export GOROOT=/usr/local/opt/go/libexec
-export PATH=$PATH:$GOROOT/bin
+export PATH=$MRUBY/bin:$PATH
 export GOPATH=$HOME/repo
 export PATH=$PATH:$GOPATH/bin
 export PATH="$HOME/.rbenv/bin:$PATH"
@@ -145,17 +154,12 @@ export PATH="/usr/bin/xiki":$PATH
 export PATH="/usr/local/heroku/bin:$PATH"
 
 export PATH="/Applications/MacVim.app/Contents/MacOS":$PATH
-# MacVimのctagsではなく/usr/local/bin/ctagsを優先する
-# brew（Apple Silicon と Intel を自動で判別する）
-if [[ "$(uname -m)" == "arm64" ]]; then
-    export PATH=/opt/homebrew/bin:$PATH
-else
-    export PATH=/usr/local/bin:$PATH
-fi
+# MacVimのctagsではなくHomebrewのctagsを優先する
+export PATH=$HOMEBREW_PREFIX/bin:$PATH
 
 export COFFEE_SCRIPT=~/.npm/coffee-script/1.7.1/package
 export PATH=$COFFEE_SCRIPT/bin:$PATH
-export PGDATA=/usr/local/var/postgres
+export PGDATA=$HOMEBREW_PREFIX/var/postgres
 
 export STREEM_HOME=~/repo/src/github.com/suzukaze/streem
 export PATH=$STREEM_HOME/bin:$PATH
@@ -178,13 +182,15 @@ export TODO_DB_PATH=$HOME/Dropbox/todo.json
 #export PATH=$HOME/.nodebrew/current/bin:$PATH
 
 #export PATH="$HOME/libs/openssl-1.0.2u/bin:$PATH"
-if [[ "$(uname -m)" == "arm64" ]]; then
-    #export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
-    #export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
-    export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
+if [[ "$HOMEBREW_PREFIX" == "/opt/homebrew" ]]; then
+    #export PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/bin:$PATH"
+    #export PATH="$HOMEBREW_PREFIX/opt/openssl@3/bin:$PATH"
+    export PATH="$HOMEBREW_PREFIX/opt/mysql@8.0/bin:$PATH"
+    # 後から追加した 5.7 のほうが 8.0 より優先される
+    export PATH="$HOMEBREW_PREFIX/opt/mysql@5.7/bin:$PATH"
 else
-    export PATH="/usr/local/opt/openssl/bin:$PATH"
-    export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+    export PATH="$HOMEBREW_PREFIX/opt/openssl/bin:$PATH"
+    export PATH="$HOMEBREW_PREFIX/opt/mysql@5.7/bin:$PATH"
 fi
 
 # AnyEnv
@@ -193,18 +199,18 @@ fi
 #    eval "$(anyenv init -)"
 #fi
 
-export PATH="/usr/local/opt/bison/bin:$PATH"
-export PATH="/usr/local/opt/libxml2/bin:$PATH"
-export PATH="/usr/local/opt/bzip2/bin:$PATH"
-export PATH="/usr/local/opt/curl/bin:$PATH"
-export PATH="/usr/local/opt/libiconv/bin:$PATH"
-export PATH="/usr/local/opt/krb5/bin:$PATH"
-export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"
-export PATH="/usr/local/opt/icu4c/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/bison/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/libxml2/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/bzip2/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/curl/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/libiconv/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/krb5/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/icu4c/bin:$PATH"
 
-export PKG_CONFIG_PATH="/usr/local/opt/krb5/lib/pkgconfig:$PKG_CONFIG_PATH"
-export PKG_CONFIG_PATH="/usr/local/opt/openssl@1.1/lib/pkgconfig:$PKG_CONFIG_PATH"
-export PKG_CONFIG_PATH="/usr/local/opt/icu4c/lib/pkgconfig:$PKG_CONFIG_PATH"
+export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/krb5/lib/pkgconfig:$PKG_CONFIG_PATH"
+export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/lib/pkgconfig:$PKG_CONFIG_PATH"
+export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/icu4c/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 export PATH="$PATH":"$HOME/.pub-cache/bin"
 
@@ -216,15 +222,15 @@ export AWS_DEFAULT_PROFILE=globeride_dev
 
 export PATH=/usr/local/share/dotnet/dotnet:$PATH
 
-export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
-
 alias la='ls -al'
 
 # zsh-autosuggestions.zsh
 #git clone https://github.com/zsh-users/zsh-autosuggestions ~/dotfiles/local/zsh-autosuggestions
 # ctrl-fで候補を選択する
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477" #候補の色
-source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
+if [[ -f ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
 
 # MacDown 3000（「macdown ファイル名」で開く）
 alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdown"'
@@ -232,4 +238,4 @@ alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdow
 # ruby gem
 #export PATH="$HOME/.gem/ruby/*/bin:$PATH"
 export PATH=$PATH:/Volumes/SSD_Data/Library/Android/sdk/platform-tools
-export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/postgresql@16/bin:$PATH"
