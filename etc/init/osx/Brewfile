@@ -68,3 +68,17 @@ do
     fi
 done
 
+declare -a BREW_CASKS=(
+  "macdown-3000"
+)
+
+for cask in "${BREW_CASKS[@]}"
+do
+    if brew list --cask -1 | grep -qx "$cask"; then
+        echo "Skip: brew install --cask ${cask}"
+    else
+        # 手動で入れたアプリが既にある場合は、Homebrew の管理下に取り込む
+        brew install --cask --adopt $cask
+    fi
+done
+
