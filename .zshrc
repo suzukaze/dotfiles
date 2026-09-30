@@ -146,10 +146,12 @@ export PATH="/usr/local/heroku/bin:$PATH"
 
 export PATH="/Applications/MacVim.app/Contents/MacOS":$PATH
 # MacVimのctagsではなく/usr/local/bin/ctagsを優先する
-# brew(Intel)
-#export PATH=/usr/local/bin:$PATH
-# brew(M1)
-export PATH=/opt/homebrew/bin:$PATH
+# brew（Apple Silicon と Intel を自動で判別する）
+if [[ "$(uname -m)" == "arm64" ]]; then
+    export PATH=/opt/homebrew/bin:$PATH
+else
+    export PATH=/usr/local/bin:$PATH
+fi
 
 export COFFEE_SCRIPT=~/.npm/coffee-script/1.7.1/package
 export PATH=$COFFEE_SCRIPT/bin:$PATH
@@ -176,10 +178,13 @@ export TODO_DB_PATH=$HOME/Dropbox/todo.json
 #export PATH=$HOME/.nodebrew/current/bin:$PATH
 
 #export PATH="$HOME/libs/openssl-1.0.2u/bin:$PATH"
-export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
-#export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
-#export PATH="/usr/local/opt/openssl/bin:$PATH"
-#export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+if [[ "$(uname -m)" == "arm64" ]]; then
+    export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
+    #export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
+else
+    export PATH="/usr/local/opt/openssl/bin:$PATH"
+    export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+fi
 
 # AnyEnv
 #if [ -d $HOME/.anyenv ] ; then
