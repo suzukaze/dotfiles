@@ -55,7 +55,6 @@ declare -a BREW_PACKAGES=(
   "tig"
   "tree"
   "sbt"
-  "qt4"
   "wget"
   "wslay"
 )
