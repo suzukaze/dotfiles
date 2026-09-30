@@ -5,14 +5,16 @@ set -u
 set -e
 
 # A system that judge if this script is necessary or not
-#
-# Testing the judgement system
+if type brew >/dev/null 2>&1 || [ -x /opt/homebrew/bin/brew ]; then
+    echo 'Skip: Homebrew is already installed'
+    exit 0
+fi
 
 echo 'brew: command not found' 1>&2
 echo -n 'Install now? (y/N) '
 read
 if [[ "$REPLY" =~ ^[Yy]$ ]]; then
-    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
 # vim:fdm=marker
