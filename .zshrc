@@ -86,6 +86,12 @@ bindkey '^r' peco-select-history
 #######################################
 # ghq + peco
 #######################################
+# 外付けSSDがあるMacでは、ghqのリポジトリ置き場をSSDにする
+# （ないMacでは .gitconfig の ghq.root = ~/repo/src が使われる）
+if [[ -d /Volumes/SSD_Data/repo/src ]]; then
+    export GHQ_ROOT=/Volumes/SSD_Data/repo/src
+fi
+
 # http://weblog.bulknews.net/post/89635306479/ghq-peco-percol
 function peco-src () {
     local selected_dir=$(ghq list --full-path | peco --query "$LBUFFER")
