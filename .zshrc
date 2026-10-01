@@ -181,15 +181,11 @@ export TODO_DB_PATH=$HOME/Dropbox/todo.json
 
 #export PATH=$HOME/.nodebrew/current/bin:$PATH
 
-#export PATH="$HOME/libs/openssl-1.0.2u/bin:$PATH"
 if [[ "$HOMEBREW_PREFIX" == "/opt/homebrew" ]]; then
-    #export PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/bin:$PATH"
-    #export PATH="$HOMEBREW_PREFIX/opt/openssl@3/bin:$PATH"
     export PATH="$HOMEBREW_PREFIX/opt/mysql@8.0/bin:$PATH"
     # 後から追加した 5.7 のほうが 8.0 より優先される
     export PATH="$HOMEBREW_PREFIX/opt/mysql@5.7/bin:$PATH"
 else
-    export PATH="$HOMEBREW_PREFIX/opt/openssl/bin:$PATH"
     export PATH="$HOMEBREW_PREFIX/opt/mysql@5.7/bin:$PATH"
 fi
 
@@ -205,11 +201,11 @@ export PATH="$HOMEBREW_PREFIX/opt/bzip2/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/curl/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/libiconv/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/krb5/bin:$PATH"
-export PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/bin:$PATH"
+export PATH="$HOMEBREW_PREFIX/opt/openssl@3/bin:$PATH"
 export PATH="$HOMEBREW_PREFIX/opt/icu4c/bin:$PATH"
 
 export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/krb5/lib/pkgconfig:$PKG_CONFIG_PATH"
-export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/openssl@1.1/lib/pkgconfig:$PKG_CONFIG_PATH"
+export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/openssl@3/lib/pkgconfig:$PKG_CONFIG_PATH"
 export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/opt/icu4c/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 export PATH="$PATH":"$HOME/.pub-cache/bin"
