@@ -1,8 +1,10 @@
 DOTFILES_GITHUB   := "https://github.com/suzukaze/dotfiles"
-DOTFILES_EXCLUDES := .DS_Store .git .gitmodules .travis.yml
+DOTFILES_EXCLUDES := .DS_Store .git .gitmodules .travis.yml .config
 DOTFILES_TARGET   := $(wildcard .??*) bin
 DOTFILES_DIR      := $(PWD)
 DOTFILES_FILES    := $(filter-out $(DOTFILES_EXCLUDES), $(DOTFILES_TARGET))
+# フォルダごとではなく、ファイル単位でリンクするもの（~/.config は他のアプリも使うため）
+DOTFILES_NESTED   := .config/git/ignore
 
 all: install
 
@@ -20,7 +22,7 @@ help:
 	@echo "make cask           #=> Update cask packages"
 
 list:
-	@$(foreach val, $(DOTFILES_FILES), ls -dF $(val);)
+	@$(foreach val, $(DOTFILES_FILES) $(DOTFILES_NESTED), ls -dF $(val);)
 
 update:
 	git pull origin $$(git rev-parse --abbrev-ref HEAD)
@@ -33,6 +35,10 @@ deploy:
 	@echo 'If this is "dotdir", curretly it is ignored and copy your hand.'
 	@echo ''
 	@$(foreach val, $(DOTFILES_FILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
+	@# 既にリンクではない実ファイルがある場合は .bak に退避してからリンクする
+	@$(foreach val, $(DOTFILES_NESTED), mkdir -p $(HOME)/$(dir $(val)); \
+		if [ -e $(HOME)/$(val) ] && [ ! -L $(HOME)/$(val) ]; then mv -v $(HOME)/$(val) $(HOME)/$(val).bak; fi; \
+		ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
 
 init:
 	@$(foreach val, $(wildcard ./etc/init/*.sh), bash $(val);)
@@ -52,6 +58,6 @@ install: update deploy init
 
 clean:
 	@echo 'Remove dot files in your home directory...'
-	@-$(foreach val, $(DOTFILES_FILES), rm -vrf $(HOME)/$(val);)
+	@-$(foreach val, $(DOTFILES_FILES) $(DOTFILES_NESTED), rm -vrf $(HOME)/$(val);)
 	-rm -rf $(DOTFILES_DIR)
 

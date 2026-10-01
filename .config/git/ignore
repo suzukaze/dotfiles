@@ -1,0 +1,4 @@
+# 全リポジトリ共通で除外するファイル（~/.config/git/ignore にリンクされる）
+*~
+.DS_Store
+.idea/
