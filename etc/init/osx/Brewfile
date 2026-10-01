@@ -23,6 +23,7 @@ declare -a BREW_PACKAGES=(
   "ruby-build"
   "tig"
   "ghq"
+  "zsh-autosuggestions"
 )
 
 # 入っていなければ入れるだけで、upgrade はしないパッケージ

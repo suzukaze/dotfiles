@@ -226,11 +226,13 @@ export PATH=/usr/local/share/dotnet/dotnet:$PATH
 
 alias la='ls -al'
 
-# zsh-autosuggestions.zsh
-#git clone https://github.com/zsh-users/zsh-autosuggestions ~/dotfiles/local/zsh-autosuggestions
+# zsh-autosuggestions.zsh（brew install zsh-autosuggestions）
 # ctrl-fで候補を選択する
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477" #候補の色
-if [[ -f ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+if [[ -f $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+elif [[ -f ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    # Homebrew で入れていないMacでは、以前 git clone したものを使う
     source ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
 
