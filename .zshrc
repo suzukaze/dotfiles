@@ -2,6 +2,9 @@
 # 環境変数
 export LANG=ja_JP.UTF-8
 
+# PATH の重複を自動で取り除く（exec zsh を繰り返しても PATH が増えない）
+typeset -U path PATH
+
 # Homebrew（Apple Silicon と Intel はここで一度だけ判別する）
 # 以降の Homebrew のパスは $HOMEBREW_PREFIX を使って書く
 if [[ "$(uname -m)" == "arm64" ]]; then
