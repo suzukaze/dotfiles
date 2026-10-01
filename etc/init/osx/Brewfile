@@ -23,10 +23,15 @@ declare -a BREW_PACKAGES=(
   "ruby-build"
   "tig"
   "ghq"
+)
+
+# 入っていなければ入れるだけで、upgrade はしないパッケージ
+# macvim は ruby -> rust -> llvm のビルドが必要になり、Intel Mac では数時間かかるため
+declare -a BREW_PACKAGES_NO_UPGRADE=(
   "macvim"
 )
 
-for package in "${BREW_PACKAGES[@]}"
+for package in "${BREW_PACKAGES[@]}" "${BREW_PACKAGES_NO_UPGRADE[@]}"
 do
     if brew list -1 | grep -q "^$(basename $package)"; then
         echo "Skip: brew install ${package}"
