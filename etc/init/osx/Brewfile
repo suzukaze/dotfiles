@@ -13,21 +13,6 @@ fi
 echo 'brew updating...'
 
 brew update
-outdated=$(brew outdated)
-
-if [ -n "$outdated" ]; then
-    echo 'The following package(s) will upgrade.'
-    echo ''
-    echo "$outdated"
-    echo 'Are you sure?'
-    echo 'If you do not want to upgrade, please type Ctrl-c now.'
-    echo ''
-
-    # Wait Ctrl-c
-    read dummy
-
-    brew upgrade
-fi
 
 declare -a BREW_PACKAGES=(
   "git"
@@ -64,3 +49,27 @@ do
     fi
 done
 
+# ここに書いてあるパッケージだけを upgrade する（全部は upgrade しない）
+# brew outdated は古いものがあると終了コード 1 を返すので || true を付ける
+outdated=$(brew outdated --quiet --formula "${BREW_PACKAGES[@]}" || true)
+outdated_casks=$(brew outdated --quiet --cask "${BREW_CASKS[@]}" || true)
+
+if [ -n "$outdated" ] || [ -n "$outdated_casks" ]; then
+    echo 'The following package(s) will upgrade.'
+    echo ''
+    [ -n "$outdated" ] && echo "$outdated"
+    [ -n "$outdated_casks" ] && echo "$outdated_casks"
+    echo 'Are you sure?'
+    echo 'If you do not want to upgrade, please type Ctrl-c now.'
+    echo ''
+
+    # Wait Ctrl-c
+    read dummy
+
+    if [ -n "$outdated" ]; then
+        brew upgrade --formula $outdated
+    fi
+    if [ -n "$outdated_casks" ]; then
+        brew upgrade --cask $outdated_casks
+    fi
+fi
