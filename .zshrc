@@ -153,8 +153,6 @@ export MRUBY=~/repo/src/github.com/suzukaze/mruby
 export PATH=$MRUBY/bin:$PATH
 export GOPATH=$HOME/repo
 export PATH=$PATH:$GOPATH/bin
-export PATH="$HOME/.rbenv/bin:$PATH"
-eval "$(rbenv init -)"
 
 export MRUBY_HOME=~/repo/src/github.com/suzukaze/mruby
 
@@ -246,3 +244,7 @@ alias macdown='"/Applications/MacDown 3000.app/Contents/SharedSupport/bin/macdow
 #export PATH="$HOME/.gem/ruby/*/bin:$PATH"
 export PATH=$PATH:/Volumes/SSD_Data/Library/Android/sdk/platform-tools
 export PATH="$HOMEBREW_PREFIX/opt/postgresql@16/bin:$PATH"
+
+# rbenv の Ruby を Homebrew の Ruby より優先するため、PATH 設定の最後で初期化する
+export PATH="$HOME/.rbenv/bin:$PATH"
+eval "$(rbenv init -)"
