@@ -1,6 +1,5 @@
 #!/usr/bin/env ruby
 
-branch = `git br | peco`
-branch.chop!
-system("git checkout #{branch}")
-
+branch = `git branch --format='%(refname:short)' | peco`.strip
+exit if branch.empty?
+system("git", "switch", branch)
