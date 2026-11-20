@@ -1,0 +1,5 @@
+#!/usr/bin/env ruby
+
+branch = `git branch --format='%(refname:short)' | peco`.strip
+exit if branch.empty?
+system("git", "switch", branch)
