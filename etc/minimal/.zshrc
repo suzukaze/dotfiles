@@ -55,6 +55,12 @@ if (( $+commands[peco] )); then
   zle -N peco-select-history
   bindkey '^r' peco-select-history
 
+  # gwt で今のリポジトリのワークツリーを選んで移動（選ばなければ移動しない）
+  gwt() {
+    local dir=$(git worktree list | peco | awk '{print $1}')
+    [[ -n $dir ]] && cd "$dir"
+  }
+
   # ghq もあれば Ctrl-] でリポジトリへ移動
   if (( $+commands[ghq] )); then
     peco-src() {

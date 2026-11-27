@@ -152,6 +152,12 @@ function g () {
     local dir=$(ghq list --full-path | peco)
     [[ -n $dir ]] && cd "$dir"
 }
+
+# gwt で今のリポジトリのワークツリーを選んで移動（選ばなければ移動しない）
+function gwt () {
+    local dir=$(git worktree list | peco | awk '{print $1}')
+    [[ -n $dir ]] && cd "$dir"
+}
 #alias gh='hub browse $(ghq list | peco | cut -d "/" -f 2,3)'
 
 export PATH="$HOME/mysql-build/bin:$PATH"
