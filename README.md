@@ -8,7 +8,7 @@ bash -c "$(curl -L https://raw.githubusercontent.com/suzukaze/dotfiles/master/et
 
 ## 最小構成の .zshrc
 
-最小構成の .zshrc は minimal ブランチの次の場所にあります。
+最小構成の .zshrc は次の場所にあります。
 
 ```
 etc/minimal/.zshrc
@@ -20,7 +20,7 @@ etc/minimal/.zshrc
 
 `~/.zshrc` がリンクになっていないマシンでの手順です。
 
-1. minimal ブランチの `etc/minimal/.zshrc` を `~/.zshrc` に手動でコピーする
+1. `etc/minimal/.zshrc` を `~/.zshrc` に手動でコピーする
 
    ```sh
    cp etc/minimal/.zshrc ~/.zshrc
@@ -35,34 +35,22 @@ etc/minimal/.zshrc
 
 コピーせずに、`ZDOTDIR` で読み込むフォルダを指定して試します。
 
-1. minimal ブランチに切り替える（main には `etc/minimal/` がない）
-
-   ```sh
-   git switch minimal
-   ```
-
-2. 最小構成で zsh を起動する
+1. 最小構成で zsh を起動する
 
    ```sh
    ZDOTDIR=$(pwd)/etc/minimal zsh
    ```
 
-3. 試し終わったら、元のシェルに戻る
+2. 試し終わったら、元のシェルに戻る
 
    ```sh
    exit
    ```
 
-4. 試すとできる `.zcompdump` を削除する
+3. 試すとできる `.zcompdump` を削除する
 
    ```sh
    rm etc/minimal/.zcompdump
-   ```
-
-5. main ブランチに戻る
-
-   ```sh
-   git switch main
    ```
 
 ### 入れると便利なもの
