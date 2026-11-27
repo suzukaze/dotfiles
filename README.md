@@ -6,6 +6,22 @@
 bash -c "$(curl -L https://raw.githubusercontent.com/suzukaze/dotfiles/master/etc/init/install)"
 ```
 
+## 最小構成の .zshrc
+
+最小構成の .zshrc は minimal ブランチの次の場所にあります。
+
+```
+etc/minimal/.zshrc
+```
+
+このファイルは `make deploy` ではリンクされません。使うときは `~/.zshrc` に手動でコピーしてください。
+
+```sh
+cp etc/minimal/.zshrc ~/.zshrc
+```
+
+そのマシンだけの設定（プロキシ、社内ツールの PATH など）は `~/.zshrc.local` に書きます。このファイルはリポジトリには入れません。
+
 ## Memo
 
 ### Unistall brew packages
