@@ -14,29 +14,56 @@ bash -c "$(curl -L https://raw.githubusercontent.com/suzukaze/dotfiles/master/et
 etc/minimal/.zshrc
 ```
 
-このファイルは `make deploy` ではリンクされません。使うときは `~/.zshrc` に手動でコピーしてください。
+このファイルは `make deploy` ではリンクされません。
 
-```sh
-cp etc/minimal/.zshrc ~/.zshrc
-```
+### 新しいマシンで使う
 
-そのマシンだけの設定（プロキシ、社内ツールの PATH など）は `~/.zshrc.local` に書きます。このファイルはリポジトリには入れません。
+`~/.zshrc` がリンクになっていないマシンでの手順です。
+
+1. minimal ブランチの `etc/minimal/.zshrc` を `~/.zshrc` に手動でコピーする
+
+   ```sh
+   cp etc/minimal/.zshrc ~/.zshrc
+   ```
+
+2. そのマシンだけの設定（プロキシ、社内ツールの PATH など）は `~/.zshrc.local` に書く。このファイルはリポジトリには入れない
+3. 必要に応じて、下の「入れると便利なもの」を入れる
 
 ### ln しているマシンで動作確認する
 
 `make deploy` で `~/.zshrc` をリンクしているマシンでは、`cp` しないでください。リンク先のリポジトリの `.zshrc` が上書きされます。
 
-コピーせずに試すには、`ZDOTDIR` で読み込むフォルダを指定して zsh を起動します。
+コピーせずに、`ZDOTDIR` で読み込むフォルダを指定して試します。
 
-```sh
-ZDOTDIR=$(pwd)/etc/minimal zsh
-```
+1. minimal ブランチに切り替える（main には `etc/minimal/` がない）
 
-終わったら `exit` で元のシェルに戻ります。試すと `etc/minimal/.zcompdump` ができるので、削除してください。
+   ```sh
+   git switch minimal
+   ```
 
-```sh
-rm etc/minimal/.zcompdump
-```
+2. 最小構成で zsh を起動する
+
+   ```sh
+   ZDOTDIR=$(pwd)/etc/minimal zsh
+   ```
+
+3. 試し終わったら、元のシェルに戻る
+
+   ```sh
+   exit
+   ```
+
+4. 試すとできる `.zcompdump` を削除する
+
+   ```sh
+   rm etc/minimal/.zcompdump
+   ```
+
+5. main ブランチに戻る
+
+   ```sh
+   git switch main
+   ```
 
 ### 入れると便利なもの
 
