@@ -22,6 +22,22 @@ cp etc/minimal/.zshrc ~/.zshrc
 
 そのマシンだけの設定（プロキシ、社内ツールの PATH など）は `~/.zshrc.local` に書きます。このファイルはリポジトリには入れません。
 
+### ln しているマシンで動作確認する
+
+`make deploy` で `~/.zshrc` をリンクしているマシンでは、`cp` しないでください。リンク先のリポジトリの `.zshrc` が上書きされます。
+
+コピーせずに試すには、`ZDOTDIR` で読み込むフォルダを指定して zsh を起動します。
+
+```sh
+ZDOTDIR=$(pwd)/etc/minimal zsh
+```
+
+終わったら `exit` で元のシェルに戻ります。試すと `etc/minimal/.zcompdump` ができるので、削除してください。
+
+```sh
+rm etc/minimal/.zcompdump
+```
+
 ### 入れると便利なもの
 
 - brew

@@ -67,6 +67,12 @@ if (( $+commands[peco] )); then
     }
     zle -N peco-src
     bindkey '^]' peco-src
+
+    # g でリポジトリを選んで移動（選ばなければ移動しない）
+    g() {
+      local dir=$(ghq list --full-path | peco)
+      [[ -n $dir ]] && cd "$dir"
+    }
   fi
 fi
 
