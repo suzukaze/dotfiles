@@ -145,7 +145,13 @@ propen() {
 alias s='cd ..'
 alias t='tig'
 alias gl='git lga'
-alias g='cd $(ghq root)/$(ghq list | peco)'
+# g でリポジトリを選んで移動（選ばなければ移動しない）
+# source し直したときに古い alias g と衝突しないよう function キーワードで定義する
+unalias g 2>/dev/null
+function g () {
+    local dir=$(ghq list --full-path | peco)
+    [[ -n $dir ]] && cd "$dir"
+}
 #alias gh='hub browse $(ghq list | peco | cut -d "/" -f 2,3)'
 
 export PATH="$HOME/mysql-build/bin:$PATH"
