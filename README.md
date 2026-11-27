@@ -12,6 +12,38 @@ bash -c "$(curl -L https://raw.githubusercontent.com/suzukaze/dotfiles/master/et
 
 rm -rf /usr/local/Cellar /usr/local/.git && brew cleanup
 
+## iTerm2 の色とフォント
+
+iTerm2 の設定は手動で行います。
+
+1. iTerm2 の Settings（`⌘,`）を開く
+2. Profiles → Default → Colors を開く
+3. 右下の Color Presets… から「Dark Background」を選ぶ
+4. Profiles → Default → Text → Font で「Monaco」「14」を選ぶ
+
+設定したあとの色は次のとおりです。
+
+| 項目 | 色 |
+|---|---|
+| Background | `#000000` |
+| Foreground | `#bbbbbb` |
+| Bold | `#ffffff` |
+| Cursor | `#bbbbbb` |
+| Cursor Text | `#ffffff` |
+| Selection | `#b5d5ff` |
+| Selected Text | `#000000` |
+
+| ANSI | Normal | Bright |
+|---|---|---|
+| Black | `#000000` | `#555555` |
+| Red | `#bb0000` | `#ff5555` |
+| Green | `#00bb00` | `#55ff55` |
+| Yellow | `#bbbb00` | `#ffff55` |
+| Blue | `#0000bb` | `#5555ff` |
+| Magenta | `#bb00bb` | `#ff55ff` |
+| Cyan | `#00bbbb` | `#55ffff` |
+| White | `#bbbbbb` | `#ffffff` |
+
 ## Licence
 
 [![license](http://img.shields.io/badge/license-MIT-blue.svg?style=flat)](./doc/LICENSE-MIT.txt "License")
