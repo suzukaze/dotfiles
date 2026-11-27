@@ -227,8 +227,6 @@ export PATH="$PATH":"$HOME/.pub-cache/bin"
 #export PATH="$HOME/.nodenv/bin:$PATH"
 #eval "$(nodenv init -)"
 
-export AWS_DEFAULT_PROFILE=globeride_dev
-
 export PATH=/usr/local/share/dotnet/dotnet:$PATH
 
 alias la='ls -al'
