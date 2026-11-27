@@ -54,6 +54,21 @@ rm etc/minimal/.zcompdump
 brew install peco ghq tig
 ```
 
+### 入力の続きを履歴から表示する（zsh-autosuggestions）
+
+```sh
+brew install zsh-autosuggestions
+```
+
+`~/.zshrc.local` に次の2行を書きます。
+
+```zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477"
+source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+```
+
+候補は → キーで確定します。
+
 ## Memo
 
 ### Unistall brew packages
