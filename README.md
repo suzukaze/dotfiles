@@ -22,6 +22,22 @@ cp etc/minimal/.zshrc ~/.zshrc
 
 そのマシンだけの設定（プロキシ、社内ツールの PATH など）は `~/.zshrc.local` に書きます。このファイルはリポジトリには入れません。
 
+### 入れると便利なもの
+
+- brew
+- peco
+- ghq
+- tig
+
+### 入れる順番
+
+1. brew
+2. peco、ghq、tig
+
+```sh
+brew install peco ghq tig
+```
+
 ## Memo
 
 ### Unistall brew packages
