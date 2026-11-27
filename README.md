@@ -78,7 +78,7 @@ brew install zsh-autosuggestions
 `~/.zshrc.local` に次の2行を書きます。
 
 ```zsh
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=green"
 source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 ```
 

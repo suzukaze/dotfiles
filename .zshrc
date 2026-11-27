@@ -233,7 +233,7 @@ alias la='ls -al'
 
 # zsh-autosuggestions.zsh（brew install zsh-autosuggestions）
 # ctrl-fで候補を選択する
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#48A477" #候補の色
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=green" #候補の色
 if [[ -f $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
     source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 elif [[ -f ~/dotfiles/local/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
